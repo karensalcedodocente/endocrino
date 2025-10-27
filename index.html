@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultorio del Endocrinólogo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .container {
+            max-width: 900px;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+        .btn {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2563eb;
+        }
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #4b5563;
+        }
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="container mx-auto card">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800">¡Al Consultorio del Endocrinólogo! 🩺</h1>
+            <p class="text-gray-600 mt-2">Una simulación interactiva para el grado 6° ✨</p>
+        </header>
+
+        <main id="app-container">
+            <!-- Sección inicial -->
+            <section id="intro-section" class="text-center">
+                <img src="https://thumbs.dreamstime.com/b/sala-de-hospital-m%C3%A9dico-dibujos-animados-y-paciente-en-un-consultorio-la-cl%C3%ADnica-para-citas-m%C3%A9dicas-156714737.jpg" alt="Consultorio médico" class="mx-auto rounded-xl shadow-lg mb-6">
+                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                    ¡Bienvenidos! 🤩 Hoy nos convertiremos en expertos del cuerpo humano. Con esta aplicación, sus equipos de 4 integrantes podrán simular una visita al consultorio de un médico endocrinólogo. 👩‍⚕️👨‍⚕️
+                    <br><br>
+                    Unos de ustedes serán los pacientes con síntomas misteriosos, y otros, el equipo de salud encargado de resolver el enigma. 🕵️‍♂️🔍
+                </p>
+                <button id="start-btn" class="btn">¡Comencemos la aventura! 👉</button>
+            </section>
+
+            <!-- Sección de selección de enfermedad -->
+            <section id="disease-selection-section" class="hidden">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4">Paso 1: Elige una enfermedad</h2>
+                <div id="disease-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Las enfermedades se generarán aquí por JS -->
+                </div>
+                <button id="back-to-intro-btn" class="btn btn-secondary mt-4">Volver</button>
+            </section>
+
+            <!-- Sección de detalles de la enfermedad -->
+            <section id="disease-detail-section" class="hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-700 mb-2" id="detail-disease-title"></h2>
+                        <div class="text-sm font-semibold text-gray-500 mb-4" id="detail-gland-hormone"></div>
+                        <h3 class="text-lg font-semibold text-gray-600 mt-4">Paso 2: Síntomas del Paciente</h3>
+                        <ul class="list-disc list-inside text-gray-700 mt-2" id="detail-symptoms"></ul>
+                        <h3 class="text-lg font-semibold text-gray-600 mt-4">Paso 3: Preguntas del Endocrinólogo</h3>
+                        <ul class="list-disc list-inside text-gray-700 mt-2" id="detail-questions"></ul>
+                        <h3 class="text-lg font-semibold text-gray-600 mt-4">Paso 4: Explicación y Tratamiento</h3>
+                        <p class="text-gray-700 mt-2" id="detail-explanation"></p>
+                    </div>
+                    <div>
+                        <div class="rounded-xl shadow-lg overflow-hidden border border-gray-200">
+                           <img id="disease-image" src="" alt="Imagen de la enfermedad" class="w-full h-auto object-cover">
+                           <div class="p-4">
+                                <h3 class="text-xl font-semibold text-gray-700">¡A dramatizar!</h3>
+                                <p class="text-gray-600 mt-2">Usa esta información para crear tu historia y presentarla a la clase. ¡Asegúrate de que la explicación sea muy clara!</p>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="back-to-selection-btn" class="btn btn-secondary mt-4">Volver a la selección</button>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const appContainer = document.getElementById('app-container');
+        const introSection = document.getElementById('intro-section');
+        const diseaseSelectionSection = document.getElementById('disease-selection-section');
+        const diseaseDetailSection = document.getElementById('disease-detail-section');
+        const startBtn = document.getElementById('start-btn');
+        const backToIntroBtn = document.getElementById('back-to-intro-btn');
+        const backToSelectionBtn = document.getElementById('back-to-selection-btn');
+        const diseaseListContainer = document.getElementById('disease-list');
+        const detailTitle = document.getElementById('detail-disease-title');
+        const detailGlandHormone = document.getElementById('detail-gland-hormone');
+        const detailSymptoms = document.getElementById('detail-symptoms');
+        const detailQuestions = document.getElementById('detail-questions');
+        const detailExplanation = document.getElementById('detail-explanation');
+        const diseaseImage = document.getElementById('disease-image');
+
+        const diseases = [
+            {
+                name: "Diabetes Tipo 1",
+                gland: "Páncreas",
+                hormone: "Insulina",
+                imageUrl: "https://contenidos.yza.mx/wp-content/uploads/2024/06/dieta-para-diabeticos-tipo-1-768x512.jpg",
+                symptoms: ["Mucha sed y ganas de orinar", "Pérdida de peso sin razón", "Visión borrosa", "Cansancio extremo"],
+                questions: ["¿Sientes mucha sed a lo largo del día?", "¿Necesitas ir al baño a orinar muy seguido?", "¿Has notado que estás perdiendo peso?"],
+                explanation: "El páncreas no produce suficiente insulina. La insulina es como una 'llave' que permite que el azúcar entre a las células para darles energía. Sin esa 'llave', el azúcar se acumula en la sangre."
+            },
+            {
+                name: "Hipotiroidismo",
+                gland: "Glándula tiroides",
+                hormone: "Hormonas tiroideas",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWZFxDpp7im2i7zfmd34VFIUTlktPKGKDd8w&s",
+                symptoms: ["Sentir mucho frío", "Aumento de peso", "Piel seca y cabello débil", "Cansancio y lentitud"],
+                questions: ["¿Te sientes cansado incluso después de dormir bien?", "¿Has aumentado de peso últimamente?", "¿Sientes mucho frío, incluso en días cálidos?"],
+                explanation: "La glándula tiroides no produce suficientes hormonas para que tu cuerpo funcione a un ritmo normal. Por eso te sientes lento y con frío."
+            },
+            {
+                name: "Hipertiroidismo",
+                gland: "Glándula tiroides",
+                hormone: "Hormonas tiroideas",
+                imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY0fy73QCpJh1SdS_0CNSfyv_Nq54k2PRa7Q&s",
+                symptoms: ["Nerviosismo e irritabilidad", "Sentir mucho calor y sudar mucho", "Pérdida de peso", "Palpitaciones (corazón acelerado)"],
+                questions: ["¿Te sientes nervioso o con mucha energía?", "¿Sudas más de lo normal?", "¿Has perdido peso sin intentarlo?"],
+                explanation: "Tu glándula tiroides está muy activa y produce demasiadas hormonas. Esto hace que tu cuerpo funcione muy rápido, como un motor acelerado."
+            },
+            {
+                name: "Enanismo Hipofisario",
+                gland: "Hipófisis",
+                hormone: "Hormona del crecimiento",
+                imageUrl: "https://cdn0.uncomo.com/es/posts/0/1/4/es_hereditario_el_enanismo_33410_600.jpg",
+                symptoms: ["Estatura mucho más baja que los compañeros de la misma edad", "Crecimiento lento"],
+                questions: ["¿Sientes que no creces al mismo ritmo que tus amigos?", "¿Tus hermanos o padres son de estatura baja?", "¿Has notado que la ropa te dura mucho tiempo?"],
+                explanation: "Tu glándula hipófisis no está produciendo suficiente hormona del crecimiento. Es una hormona muy importante para que tus huesos y músculos crezcan."
+            },
+            {
+                name: "Gigantismo",
+                gland: "Hipófisis",
+                hormone: "Hormona del crecimiento",
+                imageUrl: "https://www.drosophila.es/wp-content/uploads/2017/01/Robert-Wadlow.jpg",
+                symptoms: ["Estatura mucho más alta que los compañeros", "Crecimiento muy rápido"],
+                questions: ["¿Tus amigos te dicen que eres mucho más alto?", "¿Tus pies y manos han crecido mucho?", "¿Has crecido muy rápido en los últimos meses?"],
+                explanation: "Tu glándula hipófisis está produciendo demasiada hormona del crecimiento, lo que hace que tu cuerpo crezca de forma acelerada."
+            },
+            {
+                name: "Síndrome de Cushing",
+                gland: "Glándulas suprarrenales",
+                hormone: "Cortisol",
+                imageUrl: "https://www.fertilt.com/wp-content/uploads/2021/06/cuales-son-los-sintomas-del-sindrome-de-cushing-opt.png",
+                symptoms: ["Cara redonda y roja", "Acumulación de grasa en el cuello", "Piel frágil con moretones fáciles", "Debilidad muscular"],
+                questions: ["¿Has notado cambios en la forma de tu cara?", "¿Te sientes más débil de lo normal?", "¿Te salen moretones fácilmente?"],
+                explanation: "Tus glándulas suprarrenales están produciendo un exceso de cortisol, una hormona que ayuda al cuerpo a manejar el estrés, pero un exceso puede causar estos síntomas."
+            },
+            {
+                name: "Enfermedad de Addison",
+                gland: "Glándulas suprarrenales",
+                hormone: "Cortisol y Aldosterona",
+                imageUrl: "https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs12902-022-01178-1/MediaObjects/12902_2022_1178_Fig1_HTML.png",
+                symptoms: ["Cansancio crónico", "Pérdida de peso", "Oscurecimiento de la piel", "Dolor abdominal"],
+                questions: ["¿Te sientes extremadamente cansado?", "¿Has perdido peso sin razón?", "¿Notas que tu piel se ha oscurecido?"],
+                explanation: "Tus glándulas suprarrenales no están produciendo suficientes hormonas, como el cortisol y la aldosterona, que son vitales para tu energía y el balance de sales y agua en tu cuerpo."
+            },
+            {
+                name: "Hipoglucemia",
+                gland: "Páncreas",
+                hormone: "Insulina",
+                imageUrl: "https://fmdiabetes.org/wp-content/uploads/2017/09/hipoglucemia_x500.png",
+                symptoms: ["Sentirse tembloroso y ansioso", "Sudar mucho", "Dolor de cabeza", "Sensación de hambre muy fuerte"],
+                questions: ["¿Has comido algo recientemente?", "¿Sientes que tus manos tiemblan y estás nervioso?", "¿Te duele la cabeza y te sientes mareado?"],
+                explanation: "Tus niveles de azúcar en la sangre están demasiado bajos. Esto ocurre cuando tu cuerpo tiene demasiada insulina o no ha recibido suficiente azúcar de los alimentos."
+            },
+            {
+                name: "Acromegalia",
+                gland: "Hipófisis",
+                hormone: "Hormona del crecimiento",
+                imageUrl: "https://i0.wp.com/gammaknife.com.ec/wp-content/uploads/2019/06/acromegalia.jpg?fit=720%2C480&ssl=1",
+                symptoms: ["Agrandamiento de manos y pies", "Rasgos faciales más marcados", "Dolores de cabeza", "Visión borrosa"],
+                questions: ["¿Has notado que tus manos y pies son más grandes?", "¿Sientes que tus anillos o zapatos te aprietan?", "¿Tienes dolores de cabeza frecuentes?"],
+                explanation: "Tu glándula hipófisis produce un exceso de hormona del crecimiento en la edad adulta. Esto hace que las extremidades y los tejidos blandos se agranden lentamente."
+            }
+        ];
+
+        startBtn.addEventListener('click', () => {
+            introSection.classList.add('hidden');
+            diseaseSelectionSection.classList.remove('hidden');
+            renderDiseaseList();
+        });
+
+        backToIntroBtn.addEventListener('click', () => {
+            diseaseSelectionSection.classList.add('hidden');
+            introSection.classList.remove('hidden');
+        });
+
+        backToSelectionBtn.addEventListener('click', () => {
+            diseaseDetailSection.classList.add('hidden');
+            diseaseSelectionSection.classList.remove('hidden');
+        });
+
+        function renderDiseaseList() {
+            diseaseListContainer.innerHTML = '';
+            diseases.forEach(disease => {
+                const card = document.createElement('div');
+                card.className = "card border border-blue-200 cursor-pointer hover:bg-blue-50 transition-colors";
+                card.innerHTML = `
+                    <h3 class="text-xl font-semibold text-blue-800">${disease.name}</h3>
+                    <p class="text-sm text-gray-500 mt-1">Glándula: ${disease.gland}</p>
+                `;
+                card.addEventListener('click', () => showDiseaseDetail(disease));
+                diseaseListContainer.appendChild(card);
+            });
+        }
+
+        function showDiseaseDetail(disease) {
+            detailTitle.textContent = disease.name;
+            detailGlandHormone.textContent = `Glándula: ${disease.gland} | Hormona: ${disease.hormone}`;
+            diseaseImage.src = disease.imageUrl;
+
+            detailSymptoms.innerHTML = '';
+            disease.symptoms.forEach(symptom => {
+                const li = document.createElement('li');
+                li.textContent = symptom;
+                detailSymptoms.appendChild(li);
+            });
+
+            detailQuestions.innerHTML = '';
+            disease.questions.forEach(question => {
+                const li = document.createElement('li');
+                li.textContent = question;
+                detailQuestions.appendChild(li);
+            });
+
+            detailExplanation.textContent = disease.explanation;
+
+            diseaseSelectionSection.classList.add('hidden');
+            diseaseDetailSection.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
